@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مستر عمر سليم - إدارة المجموعات والاختبارات</title>
+  <title>مستر عمر سليم — نظام إدارة المجموعات والاختبارات</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --primary: #1d4ed8;
+      --primary: #0f4c81;
+      --primary-2: #1d4ed8;
+      --accent: #d97706;
       --success: #15803d;
       --danger: #b91c1c;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
     header {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff;
       padding: 16px 20px;
       display: flex;
@@ -26,60 +28,109 @@
       gap: 12px;
       align-items: center;
       justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
     }
     header h1 { margin: 0; font-size: 18px; }
+    header small { display: block; opacity: 0.9; font-size: 12px; margin-top: 2px; }
     nav { display: flex; flex-wrap: wrap; gap: 8px; }
     nav button {
       border: 0;
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
       background: rgba(255,255,255,0.16);
       color: #fff;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 700;
+      font-size: 13px;
     }
     nav button.active { background: #fff; color: var(--primary); }
-    main { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    main { max-width: 1160px; margin: 20px auto; padding: 0 16px 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 18px;
       margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .stat-num { font-size: 24px; font-weight: bold; color: var(--primary); margin-top: 6px; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    input, select, button.action {
-      padding: 9px 12px;
-      border-radius: 8px;
+    .card h3 { margin: 0 0 12px; font-size: 16px; color: var(--primary); }
+    .stat-label { font-size: 13px; color: var(--muted); }
+    .stat-num { font-size: 26px; font-weight: 800; color: var(--primary); margin-top: 6px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    input, select, textarea {
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      min-width: 140px;
     }
     button.action {
-      background: var(--primary);
-      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
       border: 0;
+      background: var(--primary-2);
+      color: #fff;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 700;
+      font-size: 13px;
     }
+    button.secondary { background: #334155; }
     button.success { background: var(--success); }
     button.danger { background: var(--danger); }
+    button.amber { background: var(--accent); }
     table { width: 100%; border-collapse: collapse; background: var(--card); }
-    th, td { border: 1px solid var(--border); padding: 10px; text-align: right; font-size: 14px; }
-    th { background: #f8fafc; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: right; font-size: 13px; }
+    th { background: #f8fafc; color: var(--primary); }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #e0f2fe; color: #0369a1; }
     .hidden { display: none; }
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: #f8fafc; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .opt-btn { padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 600; }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    /* قوالب شهادات التقدير */
+    .cert-wrap { display: flex; justify-content: center; }
     .cert {
-      border: 8px double var(--primary);
-      padding: 32px;
+      width: 100%;
+      max-width: 820px;
+      padding: 40px 32px;
       text-align: center;
-      background: #fffdf7;
-      border-radius: 12px;
+      border-radius: 16px;
+      position: relative;
     }
+    .cert.royal {
+      background: linear-gradient(180deg, #fffdf7 0%, #fef9e7 100%);
+      border: 10px double #0f4c81;
+      outline: 3px solid #d97706;
+      outline-offset: -18px;
+    }
+    .cert.modern {
+      background: #ffffff;
+      border: 4px solid #1d4ed8;
+      border-right: 18px solid #0f4c81;
+    }
+    .cert.gold {
+      background: radial-gradient(circle at top, #fffbeb, #fef3c7);
+      border: 8px solid #b45309;
+      box-shadow: inset 0 0 0 4px #fde68a;
+    }
+    .cert-tag { font-size: 13px; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+    .cert h2 { font-size: 32px; margin: 8px 0; color: var(--primary); }
+    .cert h3 { font-size: 28px; margin: 14px 0; color: #b45309; text-decoration: underline; text-underline-offset: 8px; }
+    .cert-footer { display: flex; justify-content: space-between; margin-top: 36px; font-size: 14px; font-weight: 700; color: #334155; }
+
     @media print {
       header, nav, .no-print { display: none !important; }
       body { background: #fff; }
-      .card { border: 0; box-shadow: none; }
+      .card { border: 0; box-shadow: none; padding: 0; }
+      @page { size: A4; margin: 12mm; }
     }
   </style>
 </head>
@@ -87,24 +138,29 @@
   <header>
     <div>
       <h1>مستر / عمر سليم — نظام إدارة المجموعات واللغة الإنجليزية</h1>
+      <small>ابتدائي • إعدادي • ثانوي — حضور، درجات، ماليات، اختبارات، وشهادات تقدير</small>
     </div>
     <nav class="no-print">
       <button class="active" onclick="showTab('dashboard', this)">الرئيسية</button>
       <button onclick="showTab('students', this)">الطلاب والماليات</button>
-      <button onclick="showTab('exams', this)">اختبارات الإنجليزية</button>
+      <button onclick="showTab('reports', this)">التقارير (يومي/أسبوعي/شهري)</button>
+      <button onclick="showTab('exams', this)">بنك الاختبارات</button>
       <button onclick="showTab('cert', this)">شهادات التقدير</button>
     </nav>
   </header>
 
   <main>
+    <!-- الرئيسية -->
     <section id="dashboard">
       <div class="grid">
-        <div class="card"><div>عدد الطلاب</div><div class="stat-num" id="statStudents">0</div></div>
-        <div class="card"><div>إجمالي المحصل (ج.م)</div><div class="stat-num" id="statPaid">0</div></div>
-        <div class="card"><div>متوسط الدرجات</div><div class="stat-num" id="statAvg">0%</div></div>
+        <div class="card"><div class="stat-label">إجمالي الطلاب</div><div class="stat-num" id="statStudents">0</div></div>
+        <div class="card"><div class="stat-label">المحصل الكلي (ج.م)</div><div class="stat-num" id="statPaid">0</div></div>
+        <div class="card"><div class="stat-label">متوسط الدرجات</div><div class="stat-num" id="statAvg">0%</div></div>
+        <div class="card"><div class="stat-label">نسبة الحضور اليوم</div><div class="stat-num" id="statAtt">0%</div></div>
       </div>
+
       <div class="card no-print">
-        <h3>إضافة طالب / مجموعة جديدة</h3>
+        <h3>إضافة طالب / تسجيل حصة جديدة</h3>
         <div class="row">
           <input id="sName" placeholder="اسم الطالب" />
           <select id="sStage">
@@ -112,25 +168,37 @@
             <option value="إعدادي">إعدادي</option>
             <option value="ثانوي">ثانوي</option>
           </select>
-          <input id="sGroup" placeholder="اسم المجموعة والموعد (مثال: سبت/ثلاثاء 4م)" />
-          <input id="sFee" type="number" placeholder="المبلغ المدفوع (ج.م)" />
+          <input id="sGroup" placeholder="المجموعة والموعد (مثال: سبت/ثلاثاء 4م)" />
+          <input id="sDate" type="date" />
+          <input id="sFee" type="number" min="0" placeholder="المبلغ المدفوع (ج.م)" />
           <input id="sScore" type="number" min="0" max="100" placeholder="الدرجة %" />
-          <button class="action success" onclick="addStudent()">حفظ الطالب</button>
+          <button class="action success" onclick="addStudent()">حفظ السجل</button>
         </div>
         <div class="row">
           <button class="action" onclick="exportJSON()">تصدير نسخة احتياطية JSON</button>
-          <label class="action" style="cursor:pointer;">
+          <label class="action secondary" style="cursor:pointer;">
             استيراد JSON
             <input type="file" accept=".json" style="display:none" onchange="importJSON(event)" />
           </label>
-          <button class="action" onclick="window.print()">طباعة التقرير</button>
+          <button class="action amber" onclick="seedDemo()">إضافة بيانات تجريبية</button>
+          <button class="action secondary" onclick="window.print()">طباعة الصفحة</button>
         </div>
       </div>
     </section>
 
+    <!-- الطلاب والماليات -->
     <section id="students" class="hidden">
       <div class="card">
-        <h3>سجل الطلاب والتقارير</h3>
+        <h3>سجل الطلاب والماليات</h3>
+        <div class="row no-print">
+          <select id="filterStage" onchange="render()">
+            <option value="الكل">كل المراحل</option>
+            <option value="ابتدائي">ابتدائي</option>
+            <option value="إعدادي">إعدادي</option>
+            <option value="ثانوي">ثانوي</option>
+          </select>
+          <input id="searchName" placeholder="بحث باسم الطالب أو المجموعة..." oninput="render()" />
+        </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
@@ -138,6 +206,7 @@
                 <th>الاسم</th>
                 <th>المرحلة</th>
                 <th>المجموعة / الموعد</th>
+                <th>التاريخ</th>
                 <th>المدفوع</th>
                 <th>الدرجة</th>
                 <th>الحضور</th>
@@ -150,91 +219,180 @@
       </div>
     </section>
 
-    <section id="exams" class="hidden">
+    <!-- التقارير اليومية والأسبوعية والشهرية -->
+    <section id="reports" class="hidden">
       <div class="card">
-        <h3>اختبار سريع — اللغة الإنجليزية (المنهج المصري)</h3>
-        <p><strong>1.</strong> Ali usually _____ to school on foot.</p>
-        <div class="row">
-          <button class="action" onclick="checkQ(1, 'go')">go</button>
-          <button class="action" onclick="checkQ(1, 'goes')">goes</button>
-          <button class="action" onclick="checkQ(1, 'going')">going</button>
+        <h3>التقارير الدورية (يومي • أسبوعي • شهري)</h3>
+        <div class="row no-print">
+          <select id="reportPeriod" onchange="renderReport()">
+            <option value="daily">تقرير يومي (اليوم)</option>
+            <option value="weekly">تقرير أسبوعي (آخر 7 أيام)</option>
+            <option value="monthly">تقرير شهري (آخر 30 يومًا)</option>
+          </select>
+          <select id="reportStage" onchange="renderReport()">
+            <option value="الكل">كل المراحل</option>
+            <option value="ابتدائي">ابتدائي</option>
+            <option value="إعدادي">إعدادي</option>
+            <option value="ثانوي">ثانوي</option>
+          </select>
+          <button class="action success" onclick="window.print()">طباعة التقرير</button>
         </div>
-        <div id="q1Result"></div>
+
+        <div class="grid">
+          <div class="card"><div class="stat-label">عدد السجلات بالفترة</div><div class="stat-num" id="repCount">0</div></div>
+          <div class="card"><div class="stat-label">إجمالي المحصل بالفترة</div><div class="stat-num" id="repPaid">0 ج.م</div></div>
+          <div class="card"><div class="stat-label">متوسط الدرجات بالفترة</div><div class="stat-num" id="repAvg">0%</div></div>
+          <div class="card"><div class="stat-label">نسبة الحضور بالفترة</div><div class="stat-num" id="repAtt">0%</div></div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>المرحلة</th>
+                <th>المجموعة</th>
+                <th>التاريخ</th>
+                <th>الحضور</th>
+                <th>الدرجة</th>
+                <th>المحصل</th>
+              </tr>
+            </thead>
+            <tbody id="reportBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
+    <!-- بنك الاختبارات -->
+    <section id="exams" class="hidden">
+      <div class="card">
+        <h3>بنك اختبارات اللغة الإنجليزية (المنهج المصري)</h3>
+        <div class="row">
+          <select id="examStage" onchange="renderExams()">
+            <option value="الكل">كل المراحل</option>
+            <option value="ابتدائي">ابتدائي</option>
+            <option value="إعدادي">إعدادي</option>
+            <option value="ثانوي">ثانوي</option>
+          </select>
+          <select id="examStudentSelect"></select>
+          <button class="action success" onclick="saveExamToStudent()">حفظ نتيجة الاختبار في سجل الطالب</button>
+          <span class="badge" id="examScoreBadge">النتيجة: 0 / 0</span>
+        </div>
+        <div id="examsContainer"></div>
+      </div>
+    </section>
+
+    <!-- شهادات التقدير -->
     <section id="cert" class="hidden">
       <div class="card no-print">
+        <h3>مصمم شهادات التقدير (3 قوالب جاهزة للطباعة A4)</h3>
         <div class="row">
-          <input id="certName" placeholder="اسم الطالب في الشهادة" value="أحمد محمد" />
-          <input id="certStage" placeholder="المرحلة" value="الثالث الإعدادي" />
+          <input id="certName" placeholder="اسم الطالب" value="أحمد محمد علي" />
+          <input id="certStage" placeholder="المرحلة / الصف" value="الصف الثالث الإعدادي" />
+          <input id="certGrade" placeholder="التقدير / النتيجة" value="ممتاز (98%)" />
+          <select id="certTemplate" onchange="renderCert()">
+            <option value="royal">قالب 1: كلاسيكي ملكي</option>
+            <option value="modern">قالب 2: عصري أكاديمي</option>
+            <option value="gold">قالب 3: ذهبي مميز</option>
+          </select>
           <button class="action success" onclick="window.print()">طباعة الشهادة (A4)</button>
         </div>
       </div>
-      <div class="cert">
-        <h2>شهادة تقدير وتفوق</h2>
-        <p>تمنح إدارة الأستاذ <strong>عمر سليم</strong> للغة الإنجليزية هذه الشهادة للطالب:</p>
-        <h3 id="certNameView">أحمد محمد</h3>
-        <p>وذلك لتفوقه الملحوظ في مادة اللغة الإنجليزية — <span id="certStageView">الثالث الإعدادي</span></p>
+
+      <div class="cert-wrap">
+        <div id="certBox" class="cert royal">
+          <div class="cert-tag">جمهورية مصر العربية • سوهاج — قسم اللغة الإنجليزية</div>
+          <h2>شهادة تقدير وتفوق</h2>
+          <p>تتشرف إدارة الأستاذ <strong>عمر سليم</strong> بمنح هذه الشهادة للطالب:</p>
+          <h3 id="certNameView">أحمد محمد علي</h3>
+          <p>وذلك لتفوقه الملحوظ في مادة اللغة الإنجليزية — <strong id="certStageView">الصف الثالث الإعدادي</strong></p>
+          <p>التقدير: <strong id="certGradeView">ممتاز (98%)</strong></p>
+          <div class="cert-footer">
+            <span>التاريخ: <span id="certDateView"></span></span>
+            <span>توقيع المعلم: مستر / عمر سليم</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <script>
-    const KEY = 'omar_saleem_app_v1';
-    let data = JSON.parse(localStorage.getItem(KEY) || '[]');
+    const KEY = 'omar_saleem_app_v2';
+    const QUESTIONS = [
+      { id: 1, stage: 'ابتدائي', q: 'Ali usually _____ to school on foot.', opts: ['go', 'goes', 'going', 'went'], ans: 'goes', tip: 'المضارع البسيط مع المفرد الغائب يأخذ s/es.' },
+      { id: 2, stage: 'ابتدائي', q: 'There are three _____ on the table.', opts: ['book', 'books', 'a book', 'much book'], ans: 'books', tip: 'الجمع المنتظم يضاف إليه s.' },
+      { id: 3, stage: 'إعدادي', q: 'If you study hard, you _____ high marks.', opts: ['get', 'will get', 'got', 'would get'], ans: 'will get', tip: 'الحالة الشرطية الأولى: If + present simple, will + inf.' },
+      { id: 4, stage: 'إعدادي', q: 'She has lived in Sohag _____ 2020.', opts: ['for', 'since', 'ago', 'from'], ans: 'since', tip: 'نستخدم since مع بداية زمنية محددة.' },
+      { id: 5, stage: 'ثانوي', q: 'Hardly _____ the station when the train left.', opts: ['he reached', 'had he reached', 'he had reached', 'did he reach'], ans: 'had he reached', tip: 'بعد Hardly في بداية الجملة نستخدم صيغة الاستفهام (Inversion).' },
+      { id: 6, stage: 'ثانوي', q: 'The new curriculum aims to foster _____ thinking.', opts: ['critical', 'critically', 'critic', 'criticism'], ans: 'critical', tip: 'نحتاج صفة قبل الاسم thinking.' }
+    ];
+
+    let records = JSON.parse(localStorage.getItem(KEY) || '[]');
+    let answered = {};
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    sDate.value = todayStr();
+    certDateView.textContent = todayStr();
 
     function save() {
-      localStorage.setItem(KEY, JSON.stringify(data));
+      localStorage.setItem(KEY, JSON.stringify(records));
       render();
     }
 
     function showTab(id, btn) {
-      ['dashboard', 'students', 'exams', 'cert'].forEach(t => {
+      ['dashboard', 'students', 'reports', 'exams', 'cert'].forEach(t => {
         document.getElementById(t).classList.toggle('hidden', t !== id);
       });
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (id === 'reports') renderReport();
+      if (id === 'exams') renderExams();
+      if (id === 'cert') renderCert();
     }
 
     function addStudent() {
       const name = sName.value.trim();
-      if (!name) return alert('اكتب اسم الطالب');
-      data.push({
-        id: Date.now(),
+      if (!name) return alert('اكتب اسم الطالب أولاً');
+      records.push({
+        id: Date.now() + Math.random(),
         name,
         stage: sStage.value,
         group: sGroup.value.trim() || 'مجموعة عامة',
+        date: sDate.value || todayStr(),
         fee: Number(sFee.value || 0),
-        score: Number(sScore.value || 0),
+        score: Math.min(100, Math.max(0, Number(sScore.value || 0))),
         present: true
       });
       sName.value = sGroup.value = sFee.value = sScore.value = '';
       save();
     }
 
-    function togglePresent(id) {
-      const item = data.find(x => x.id === id);
-      if (item) { item.present = !item.present; save(); }
-    }
-
-    function removeStudent(id) {
-      data = data.filter(x => x.id !== id);
+    function seedDemo() {
+      const d = todayStr();
+      records = [
+        { id: 1, name: 'عمر حسن', stage: 'ابتدائي', group: 'سبت/ثلاثاء 3م', date: d, fee: 150, score: 92, present: true },
+        { id: 2, name: 'سلمى محمود', stage: 'إعدادي', group: 'أحد/أربعاء 5م', date: d, fee: 200, score: 88, present: true },
+        { id: 3, name: 'كريم أشرف', stage: 'ثانوي', group: 'إثنين/خميس 7م', date: d, fee: 250, score: 95, present: false }
+      ];
       save();
     }
 
-    function checkQ(n, ans) {
-      const ok = ans === 'goes';
-      document.getElementById('q' + n + 'Result').innerHTML = ok
-        ? '<span style="color:green;font-weight:bold;">إجابة صحيحة (المضارع البسيط مع المفرد).</span>'
-        : '<span style="color:red;font-weight:bold;">إجابة غير صحيحة — الصحيح: goes.</span>';
+    function togglePresent(id) {
+      const r = records.find(x => x.id === id);
+      if (r) { r.present = !r.present; save(); }
+    }
+
+    function removeRecord(id) {
+      records = records.filter(x => x.id !== id);
+      save();
     }
 
     function exportJSON() {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'backup-students.json';
+      a.download = `omar-saleem-backup-${todayStr()}.json`;
       a.click();
     }
 
@@ -245,34 +403,144 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed)) { data = parsed; save(); }
+          if (Array.isArray(parsed)) { records = parsed; save(); alert('تم استيراد البيانات بنجاح'); }
         } catch { alert('ملف JSON غير صالح'); }
       };
       reader.readAsText(file);
     }
 
-    function render() {
-      statStudents.textContent = data.length;
-      const totalPaid = data.reduce((s, x) => s + (x.fee || 0), 0);
-      statPaid.textContent = totalPaid;
-      const avg = data.length ? Math.round(data.reduce((s, x) => s + (x.score || 0), 0) / data.length) : 0;
-      statAvg.textContent = avg + '%';
+    function renderExams() {
+      const stg = examStage.value;
+      const list = QUESTIONS.filter(q => stg === 'الكل' || q.stage === stg);
 
-      studentsBody.innerHTML = data.map(x => `
+      examStudentSelect.innerHTML = records.length
+        ? records.map(r => `<option value="${r.id}">${r.name} (${r.stage})</option>`).join('')
+        : `<option value="">أضف طالبًا أولاً</option>`;
+
+      examsContainer.innerHTML = list.map(q => {
+        const chosen = answered[q.id];
+        return `
+          <div class="q-card">
+            <div><span class="badge">${q.stage}</span> <strong>س${q.id}:</strong> ${q.q}</div>
+            <div class="opts">
+              ${q.opts.map(opt => {
+                let cls = 'opt-btn';
+                if (chosen) {
+                  if (opt === q.ans) cls += ' correct';
+                  else if (opt === chosen) cls += ' wrong';
+                }
+                return `<button class="${cls}" onclick="answerQ(${q.id}, '${opt}')">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${chosen ? `<div style="margin-top:8px;font-size:13px;color:#334155;">الشرح: ${q.tip}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const total = list.length;
+      const correctCount = list.filter(q => answered[q.id] === q.ans).length;
+      examScoreBadge.textContent = `النتيجة: ${correctCount} / ${total}`;
+    }
+
+    function answerQ(id, opt) {
+      answered[id] = opt;
+      renderExams();
+    }
+
+    function saveExamToStudent() {
+      const id = Number(examStudentSelect.value);
+      const r = records.find(x => x.id === id);
+      if (!r) return alert('اختر طالبًا أولاً');
+      const total = QUESTIONS.length;
+      const correctCount = QUESTIONS.filter(q => answered[q.id] === q.ans).length;
+      r.score = Math.round((correctCount / total) * 100);
+      save();
+      alert(`تم حفظ درجة ${r.score}% للطالب ${r.name}`);
+    }
+
+    function renderReport() {
+      const period = reportPeriod.value;
+      const stg = reportStage.value;
+      const now = new Date();
+      const daysLimit = period === 'daily' ? 0 : period === 'weekly' ? 7 : 30;
+
+      const filtered = records.filter(r => {
+        const stageOk = stg === 'الكل' || r.stage === stg;
+        const d = new Date(r.date || todayStr());
+        const diffDays = Math.floor((now - d) / (1000 * 60 * 60 * 24));
+        return stageOk && diffDays <= daysLimit;
+      });
+
+      repCount.textContent = filtered.length;
+      const sumPaid = filtered.reduce((s, x) => s + (x.fee || 0), 0);
+      repPaid.textContent = sumPaid + ' ج.م';
+      const avg = filtered.length ? Math.round(filtered.reduce((s, x) => s + (x.score || 0), 0) / filtered.length) : 0;
+      repAvg.textContent = avg + '%';
+      const att = filtered.length ? Math.round((filtered.filter(x => x.present).length / filtered.length) * 100) : 0;
+      repAtt.textContent = att + '%';
+
+      reportBody.innerHTML = filtered.map(x => `
         <tr>
           <td>${x.name}</td>
           <td>${x.stage}</td>
           <td>${x.group}</td>
-          <td>${x.fee} ج.م</td>
+          <td>${x.date}</td>
+          <td>${x.present ? 'حاضر' : 'غائب'}</td>
           <td>${x.score}%</td>
-          <td><button class="action ${x.present ? 'success' : 'danger'}" onclick="togglePresent(${x.id})">${x.present ? 'حاضر' : 'غائب'}</button></td>
-          <td class="no-print"><button class="action danger" onclick="removeStudent(${x.id})">حذف</button></td>
+          <td>${x.fee} ج.م</td>
         </tr>
       `).join('');
     }
 
-    certName.addEventListener('input', () => certNameView.textContent = certName.value || 'اسم الطالب');
-    certStage.addEventListener('input', () => certStageView.textContent = certStage.value || 'المرحلة');
+    function renderCert() {
+      certBox.className = 'cert ' + certTemplate.value;
+      certNameView.textContent = certName.value || 'اسم الطالب';
+      certStageView.textContent = certStage.value || 'المرحلة الدراسية';
+      certGradeView.textContent = certGrade.value || 'ممتاز';
+    }
+
+    function render() {
+      statStudents.textContent = records.length;
+      const totalPaid = records.reduce((s, x) => s + (x.fee || 0), 0);
+      statPaid.textContent = totalPaid;
+      const avg = records.length ? Math.round(records.reduce((s, x) => s + (x.score || 0), 0) / records.length) : 0;
+      statAvg.textContent = avg + '%';
+      const todayRecs = records.filter(x => x.date === todayStr());
+      const base = todayRecs.length ? todayRecs : records;
+      const att = base.length ? Math.round((base.filter(x => x.present).length / base.length) * 100) : 0;
+      statAtt.textContent = att + '%';
+
+      const stg = filterStage ? filterStage.value : 'الكل';
+      const q = (searchName ? searchName.value : '').trim().toLowerCase();
+
+      const rows = records.filter(r => {
+        const stageOk = stg === 'الكل' || r.stage === stg;
+        const textOk = !q || r.name.toLowerCase().includes(q) || r.group.toLowerCase().includes(q);
+        return stageOk && textOk;
+      });
+
+      studentsBody.innerHTML = rows.map(x => `
+        <tr>
+          <td>${x.name}</td>
+          <td><span class="badge">${x.stage}</span></td>
+          <td>${x.group}</td>
+          <td>${x.date || '-'}</td>
+          <td>${x.fee} ج.م</td>
+          <td>${x.score}%</td>
+          <td><button class="action ${x.present ? 'success' : 'danger'}" onclick="togglePresent(${x.id})">${x.present ? 'حاضر' : 'غائب'}</button></td>
+          <td class="no-print"><button class="action danger" onclick="removeRecord(${x.id})">حذف</button></td>
+        </tr>
+      `).join('');
+
+      renderReport();
+      renderExams();
+    }
+
+    ['certName', 'certStage', 'certGrade'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderCert);
+    });
+
+    renderCert();
     render();
   </script>
 </body>
